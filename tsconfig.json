@@ -3,6 +3,16 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    /* https://dev.to/aamhimel/how-to-set-up-imports-path-aliases-for-angular-20k3 */
+    "baseUrl": "./src",
+    "paths": {
+      "@auth/*": ["app/auth/*"],
+      "@dashboard/*": ["app/admin-dashboard/*"],
+      "@products/*": ["app/products/*"],
+      "@shared/*": ["app/shared/*"],
+      "@store-front/*": ["app/store-front/*"],
+      "@utils/*": ["app/utils/*"]
+    },
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

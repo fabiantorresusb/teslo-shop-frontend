@@ -1,0 +1,26 @@
+
+<!-- <h1 class="text-3xl font-bold font-montserrat">Todos los productos {{ currentPage() }}</h1> -->
+<h1 class="text-3xl font-bold font-montserrat">Todos los productos</h1>
+<h2 class="text-xl mb-5">Para todos los gustos</h2>
+
+<!-- grid grid-cols-1 => Por defecto se muestra 1 columna  -->
+<!-- md:grid-cols-2 => En pantallas pequeñas o medianas -->
+<!-- lg:grid-cols-3 => En pantallas largas o grandes -->
+<!-- xl:grid-cols-4 => En pantallas muy grandes -->
+<!-- gap-3 => Separación de 3 -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-2 gap-3">
+  @for (product of productsResource.value()?.products; track $index) {
+    <product-card [product]="product"/>
+  }
+  <!-- Empty -->
+  @empty {
+    <p>No hay productos</p>
+  }
+</div>
+
+<!-- Componente | Paginador de Registros -->
+<!-- Si es [undefined] enviamos por defecto 0 | no hay paginas  -->
+<app-pagination
+  [pages]="productsResource.value()?.pages ?? 0"
+  [currentPage]="paginationService.currentPage()"
+/>

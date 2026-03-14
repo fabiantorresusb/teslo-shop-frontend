@@ -1,0 +1,15 @@
+
+@if (productResource.isLoading()) {
+  <!-- 1. Vamos a colocar algún tipo de loading que le indica al usuario
+  que estamos cargando el producto | DAISY UI -->
+
+  <!-- h-screen => El height va ser de lo que tengamos en la pantalla -->
+  <div class="flex justify-center items-center h-screen">
+    <span class="loading loading-spinner loading-lg"></span>
+  </div>
+}
+<!-- Cuando dejemos de cargar -->
+@if (productResource.hasValue()) {
+  <!-- Información del Producto -->
+  <product-details [product]="productResource.value()"/>
+}

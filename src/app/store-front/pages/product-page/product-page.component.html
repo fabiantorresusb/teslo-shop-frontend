@@ -1,0 +1,26 @@
+
+
+@if ( productResource.isLoading() ) {
+  <!-- h-screen => Que tome todo el ancho de la pantalla -->
+  <div class="flex justify-center items-center h-screen">
+    <span class="loading loading-spinner loading-lg"></span>
+  </div>
+}
+<!-- Producto | Se podria hacer un componente independiente para mostrar el producto -->
+<!-- Si el producto tiene un valor -->
+@if ( productResource.hasValue() ) {
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <!-- Carrusel de Imagenes -->
+    <product-carousel [images]="productResource.value().images"/>
+    <div>
+      <h2 class="text-2xl font-bold font-montserrat">
+        {{ productResource.value().title }}
+      </h2>
+      <div class="divider"></div>
+      <p>
+        {{ productResource.value().description }}
+      </p>
+    </div>
+  </div>
+}
+
